@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rental Mobil</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rental Mobil">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B1F3A; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #F3F5F9; }
+    #pesan { display: none; color: #fff; padding: 28px 22px; line-height: 1.6; max-width: 520px; margin: 0 auto; }
+    #pesan code { background: rgba(255,255,255,.15); padding: 2px 6px; border-radius: 6px; }
+  </style>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="pesan"></div>
+  <iframe id="app" title="Rental Mobil" allow="clipboard-write; downloads"></iframe>
+  <script>
+    (function () {
+      var url = String(window.APP_URL || '').trim();
+      var frame = document.getElementById('app');
+      var pesan = document.getElementById('pesan');
+      var valid = url.indexOf('https://script.google.com/') === 0 && /\/exec(\?.*)?$/.test(url);
+      if (!valid) {
+        frame.style.display = 'none';
+        pesan.style.display = 'block';
+        pesan.innerHTML = '<h2>Alamat aplikasi belum diisi</h2>' +
+          '<p>Buka file <code>config.js</code> di GitHub, lalu isi <code>APP_URL</code> dengan URL aplikasi Anda ' +
+          '(berawalan <code>https://script.google.com/</code> dan berakhiran <code>/exec</code>).</p>';
+        return;
+      }
+      frame.src = url;
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(function () { return null; });
+      }
+    })();
+  </script>
+</body>
+</html>

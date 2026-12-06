@@ -1,0 +1,13 @@
+PAKET APLIKASI RENTAL MOBIL UNTUK GITHUB PAGES
+==============================================
+Isi folder ini (7 file + panduan ini):
+  index.html, config.js, manifest.webmanifest, sw.js,
+  icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
+
+Satu-satunya file yang perlu Anda ubah: config.js
+  Isi APP_URL dengan URL aplikasi Anda (berakhiran /exec).
+
+Panduan lengkap langkah demi langkah ada di jawaban chat.
+Ringkas: buat repositori PUBLIK di GitHub -> unggah semua file ini ->
+Settings > Pages > Deploy from a branch > main / (root) -> buka alamat
+https://NAMAANDA.github.io/NAMA-REPOSITORI/ di HP -> Instal aplikasi.
